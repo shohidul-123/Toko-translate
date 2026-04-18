@@ -1,175 +1,168 @@
-import { useState } from 'react'
 import './App.css'
-import toast from 'react-hot-toast'
-import { Toaster } from 'react-hot-toast'
+
+const stories = [
+  { id: 1, name: 'Aarav', color: '#ff7a18' },
+  { id: 2, name: 'Maya', color: '#f953c6' },
+  { id: 3, name: 'Kabir', color: '#43cea2' },
+  { id: 4, name: 'Riya', color: '#185a9d' },
+  { id: 5, name: 'Sana', color: '#f12711' },
+  { id: 6, name: 'Dev', color: '#8360c3' },
+]
+
+const posts = [
+  {
+    id: 1,
+    user: 'traveldiaries',
+    location: 'Manali, India',
+    caption: 'Subah ki chai + pahadon ka view = perfect day ☕🏔️',
+    likes: '18,421',
+    time: '2 hours ago',
+  },
+  {
+    id: 2,
+    user: 'foodie.soul',
+    location: 'Delhi',
+    caption: 'Street style momos! Kya aap spicy sauce lover ho? 🌶️',
+    likes: '9,872',
+    time: '5 hours ago',
+  },
+]
+
+const suggestions = [
+  { id: 1, name: 'art.by.tina', reason: 'Followed by maya_07' },
+  { id: 2, name: 'fit.with.rahul', reason: 'Popular in fitness' },
+  { id: 3, name: 'codewithneha', reason: 'New to Instagram' },
+]
+
+function Avatar({ name, size = 44, color = '#fc466b' }) {
+  return (
+    <div
+      className="flex items-center justify-center rounded-full text-white font-bold"
+      style={{
+        width: size,
+        height: size,
+        background: `linear-gradient(135deg, ${color}, #3f5efb)`,
+      }}
+    >
+      {name.slice(0, 1).toUpperCase()}
+    </div>
+  )
+}
 
 function App() {
-  const [encryptBg, setEncryptBg] = useState("lightgreen")
-  const [deCryptBg, setDecryptBg] = useState("none")
-  const [enCryptShadow, setEnCryptShadow] = useState("inset 2px 2px 5px green")
-  const [decryptShadow,setDecryptShadow] = useState("inset 2px 2px 5px gray")
-  const [encryptDisplay,setEncryptDisplay] = useState('flex')
-  const [DecryptDisplay,setDecryptDisplay] = useState('none')
-  const [incryptInput,setEncryptInput] = useState("")
-  const [encryptResult,setEncryptResult] = useState("")
-  const [decryptInput,setDecryptInput] = useState("")
-  const [decryptResult,setDecryptResult] = useState("")
-
-  const encryptResultFun =() => {
-    if(!incryptInput){
-      toast.error("Plz write some Text")
-    }
-    try {
-      const encoded = btoa(incryptInput);
-      setEncryptResult(encoded)
-    } catch (error) {
-      toast.error("something went wrong")
-    }
-  }
-
-
-  const decryptResultFun = () => {
-    if(!decryptInput){
-      toast.error("Plz write encripted text")
-      return
-    }
-    try {
-      const decoded = atob(decryptInput);
-      setDecryptResult(decoded)
-    } catch (error) {
-      toast.error("matching failed! plz write Encrypted text")
-    }
-  }
-
-
-  const encryptCopy = () => {
-    if(!encryptResult){
-      toast.error("Copy failed! Text not found")
-      return
-    }
-    navigator.clipboard.writeText(encryptResult)
-    toast.success("Text was copied!")
-  }
-
-
-  const decryptCopy = () => {
-    if(!decryptResult){
-      toast.error("Copy failed! Text not found")
-      return
-    }
-    navigator.clipboard.writeText(decryptResult)
-    toast.success("Text was copied!")
-  }
- 
-  const encryption = () => {
-    setEncryptBg("lightgreen")
-    setEnCryptShadow("inset 2px 2px 5px green")
-    setDecryptShadow('inset 2px 2px 5px gray')
-    setDecryptBg("white")
-    // setDecryptColor("lightred")
-    setDecryptDisplay("none")
-    setEncryptDisplay("flex")
-  }
-
-  const decryption = () => {
-    setEncryptBg("white")
-    setDecryptBg("rgb(250, 170, 188)")
-    // setDecryptColor("white")
-    setDecryptShadow("inset 2px 2px 5px darkred")
-    setEnCryptShadow("inset 2px 2px 5px gray")
-    setEncryptDisplay("none")
-    setDecryptDisplay("flex")
-  }
-  
-  
-
   return (
-    <>
-    <Toaster />
-    <div className='flex flex-col justify-around items-center mt-50'>
-      <div className='fixed px-5 top-5 flex md:gap-20 gap-5 backdrop-blur-sm bg-transparent items-center justify-around shadow-md py-5 Bbtn rounded-sm'>
-          <button 
-            className='px-10 py-2 font-bold rounded-full cursor-pointer  duration-300' style={{backgroundColor:encryptBg,boxShadow:enCryptShadow}} 
-            onClick={encryption}>
-            Encryption
-          </button>
-          <button 
-            style={{backgroundColor:deCryptBg,boxShadow:decryptShadow}} 
-            className='px-10 py-2 font-bold rounded-full duration-300 cursor-pointer' 
-            onClick={decryption}
-            >Decryption
-          </button>
+    <div className="min-h-screen bg-[#fafafa] text-[#262626]">
+      <header className="sticky top-0 z-20 border-b border-gray-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+          <h1 className="text-2xl font-bold tracking-tight">Instagram Lite</h1>
+          <input
+            className="w-56 rounded-md border border-gray-300 bg-gray-50 px-3 py-2 text-sm outline-none focus:border-gray-500"
+            placeholder="Search"
+          />
         </div>
-        <div 
-          style={{display:encryptDisplay}} 
-          className='flex gap-10 flex-wrap justify-center items-center duration-500'>
-          <div className='px-5 py-5 flex flex-col'>
-              <p className='text-center font-bold mb-5 text-green-700 underline text-2xl'>Encryption</p>
-              <textarea 
-                name="input" 
-                placeholder='Enter text' 
-                cols={40} 
-                rows={10} 
-                className='border Einput border-green-500 rounded-sm p-2  bg-green-100 w-xs md:w-md' 
-                onChange={(e) => setEncryptInput(e.target.value)}>
-              </textarea> 
-              <br />
-              <button 
-                className='px-10 Ebtn py-2 shadow-sm text-green-500 shadow-green-500 rounded-full cursor-pointer active:shadow-none duration-300 active:scale-95 font-bold'
-                onClick={encryptResultFun}>Encript
+      </header>
+
+      <main className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 lg:grid-cols-[220px_minmax(0,1fr)_300px]">
+        <aside className="hidden lg:block">
+          <nav className="space-y-2 rounded-xl border border-gray-200 bg-white p-3">
+            {['Home', 'Explore', 'Reels', 'Messages', 'Notifications', 'Create', 'Profile'].map((item) => (
+              <button
+                key={item}
+                className="w-full rounded-lg px-3 py-2 text-left text-sm font-medium transition hover:bg-gray-100"
+              >
+                {item}
               </button>
+            ))}
+          </nav>
+        </aside>
+
+        <section className="space-y-6">
+          <div className="rounded-xl border border-gray-200 bg-white p-4">
+            <div className="flex gap-4 overflow-x-auto pb-1">
+              {stories.map((story) => (
+                <div key={story.id} className="min-w-[70px] text-center">
+                  <div className="mx-auto rounded-full bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 p-[2px]">
+                    <div className="rounded-full bg-white p-[2px]">
+                      <Avatar name={story.name} color={story.color} size={56} />
+                    </div>
+                  </div>
+                  <p className="mt-2 truncate text-xs">{story.name}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className='px-5 py-5 flex flex-col'>
-            <textarea 
-              readOnly 
-              value={encryptResult} 
-              className='border Einput p-2 w-xs md:w-md border-green-500 rounded-t-sm outline-none bg-green-100 h-50'>
-            </textarea> 
-            <br />
-            <button 
-              className='px-6 Ebtn rounded-full text-green-500 font-bold py-2 duration-300 cursor-pointer' 
-              onClick={encryptCopy}>Copy
-            </button>
+
+          {posts.map((post) => (
+            <article key={post.id} className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+              <div className="flex items-center justify-between p-4">
+                <div className="flex items-center gap-3">
+                  <Avatar name={post.user} size={40} />
+                  <div>
+                    <p className="text-sm font-semibold">{post.user}</p>
+                    <p className="text-xs text-gray-500">{post.location}</p>
+                  </div>
+                </div>
+                <button className="text-xl">•••</button>
+              </div>
+
+              <div className="grid h-80 place-items-center bg-gradient-to-br from-pink-100 via-purple-100 to-indigo-100 text-center">
+                <p className="px-8 text-lg font-semibold text-gray-700">Sample Post Image Area</p>
+              </div>
+
+              <div className="space-y-2 p-4">
+                <div className="flex gap-4 text-xl">
+                  <button>❤️</button>
+                  <button>💬</button>
+                  <button>📤</button>
+                </div>
+                <p className="text-sm font-semibold">{post.likes} likes</p>
+                <p className="text-sm">
+                  <span className="mr-2 font-semibold">{post.user}</span>
+                  {post.caption}
+                </p>
+                <p className="text-xs uppercase tracking-wide text-gray-400">{post.time}</p>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <aside className="space-y-4">
+          <div className="rounded-xl border border-gray-200 bg-white p-4">
+            <div className="mb-4 flex items-center gap-3">
+              <Avatar name="you" size={46} color="#f093fb" />
+              <div>
+                <p className="text-sm font-semibold">your_profile</p>
+                <p className="text-xs text-gray-500">Switch</p>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-semibold text-gray-500">Suggestions for you</p>
+                <button className="text-xs font-semibold">See all</button>
+              </div>
+
+              {suggestions.map((item) => (
+                <div key={item.id} className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <Avatar name={item.name} size={36} color="#4facfe" />
+                    <div>
+                      <p className="text-sm font-semibold">{item.name}</p>
+                      <p className="text-xs text-gray-500">{item.reason}</p>
+                    </div>
+                  </div>
+                  <button className="text-xs font-semibold text-blue-500">Follow</button>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-        <div 
-          style={{display:DecryptDisplay}} 
-          className='flex gap-10 flex-wrap duration-500 justify-center items-center '>
-          <div className='px-5 py-5 flex flex-col'>
-              <p className='text-center font-bold mb-5 underline text-2xl text-red-600'>Decryptiom</p>
-              <textarea 
-                name="input" 
-                id="Dinput" 
-                placeholder='Enter text' 
-                cols={40} 
-                rows={10} 
-                className='border border-red-500 rounded-sm p-2 Dinput  bg-red-100 w-xs md:w-md' 
-                onChange={(e) => setDecryptInput(e.target.value)}>
-              </textarea> 
-              <br />
-              <button 
-                className='px-10 Dbtn py-2 shadow-sm text-red-500 shadow-red-500 rounded-full cursor-pointer active:shadow-none duration-300 active:scale-95 font-bold'
-                onClick={decryptResultFun}
-                >Decrypt
-                </button>
-            
-          </div>
-          <div className='px-5 py-5 flex flex-col '>
-            <textarea 
-              readOnly 
-              value={decryptResult} 
-              className='border p-2 w-xs md:w-md border-red-500 rounded-t-sm outline-none  bg-red-100 Dinput h-50'>
-            </textarea> 
-            <br />
-            <button 
-              className='px-6 Dbtn text-red-500 rounded-full py-2 cursor-pointer font-bold duration-300' 
-              onClick={decryptCopy}
-              >Copy
-            </button>
-          </div>
-        </div>
+
+          <p className="text-xs leading-relaxed text-gray-400">
+            About · Help · API · Privacy · Terms · Locations · Language · Meta Verified
+          </p>
+        </aside>
+      </main>
     </div>
-    </>
   )
 }
 
