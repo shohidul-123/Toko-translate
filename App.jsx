@@ -1,175 +1,184 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import './App.css'
-import toast from 'react-hot-toast'
-import { Toaster } from 'react-hot-toast'
+
+const storySeed = [
+  { id: 1, name: 'Aarav', color: '#f97316' },
+  { id: 2, name: 'Zoya', color: '#ec4899' },
+  { id: 3, name: 'Ravi', color: '#8b5cf6' },
+  { id: 4, name: 'Meher', color: '#06b6d4' },
+  { id: 5, name: 'Kabir', color: '#22c55e' },
+  { id: 6, name: 'Sara', color: '#ef4444' },
+]
+
+const postSeed = [
+  {
+    id: 101,
+    user: 'wanderer.ria',
+    location: 'Jaipur, Rajasthan',
+    caption: 'Pink City ki shaam aur chai ☕✨',
+    likes: 582,
+    comments: 34,
+    colorA: '#f59e0b',
+    colorB: '#ec4899',
+  },
+  {
+    id: 102,
+    user: 'fit.vik',
+    location: 'Marine Drive, Mumbai',
+    caption: 'Morning run done. Aaj ka goal complete ✅',
+    likes: 741,
+    comments: 51,
+    colorA: '#06b6d4',
+    colorB: '#3b82f6',
+  },
+  {
+    id: 103,
+    user: 'foodie.naina',
+    location: 'Connaught Place, Delhi',
+    caption: 'Best pasta spot found! Save this place 🍝',
+    likes: 923,
+    comments: 89,
+    colorA: '#f43f5e',
+    colorB: '#8b5cf6',
+  },
+]
 
 function App() {
-  const [encryptBg, setEncryptBg] = useState("lightgreen")
-  const [deCryptBg, setDecryptBg] = useState("none")
-  const [enCryptShadow, setEnCryptShadow] = useState("inset 2px 2px 5px green")
-  const [decryptShadow,setDecryptShadow] = useState("inset 2px 2px 5px gray")
-  const [encryptDisplay,setEncryptDisplay] = useState('flex')
-  const [DecryptDisplay,setDecryptDisplay] = useState('none')
-  const [incryptInput,setEncryptInput] = useState("")
-  const [encryptResult,setEncryptResult] = useState("")
-  const [decryptInput,setDecryptInput] = useState("")
-  const [decryptResult,setDecryptResult] = useState("")
+  const [likedPostIds, setLikedPostIds] = useState([])
+  const [followingUsers, setFollowingUsers] = useState(['Ayesha', 'Kunal'])
 
-  const encryptResultFun =() => {
-    if(!incryptInput){
-      toast.error("Plz write some Text")
-    }
-    try {
-      const encoded = btoa(incryptInput);
-      setEncryptResult(encoded)
-    } catch (error) {
-      toast.error("something went wrong")
-    }
+  const suggestedUsers = useMemo(
+    () => [
+      { id: 'u1', name: 'Ayesha', reason: '2 mutual followers' },
+      { id: 'u2', name: 'Kunal', reason: 'Travel creator' },
+      { id: 'u3', name: 'Sneha', reason: 'Follows your friends' },
+      { id: 'u4', name: 'Dev', reason: 'Popular in tech' },
+    ],
+    [],
+  )
+
+  const toggleLike = (postId) => {
+    setLikedPostIds((previous) =>
+      previous.includes(postId) ? previous.filter((id) => id !== postId) : [...previous, postId],
+    )
   }
 
-
-  const decryptResultFun = () => {
-    if(!decryptInput){
-      toast.error("Plz write encripted text")
-      return
-    }
-    try {
-      const decoded = atob(decryptInput);
-      setDecryptResult(decoded)
-    } catch (error) {
-      toast.error("matching failed! plz write Encrypted text")
-    }
+  const toggleFollow = (name) => {
+    setFollowingUsers((previous) =>
+      previous.includes(name) ? previous.filter((user) => user !== name) : [...previous, name],
+    )
   }
-
-
-  const encryptCopy = () => {
-    if(!encryptResult){
-      toast.error("Copy failed! Text not found")
-      return
-    }
-    navigator.clipboard.writeText(encryptResult)
-    toast.success("Text was copied!")
-  }
-
-
-  const decryptCopy = () => {
-    if(!decryptResult){
-      toast.error("Copy failed! Text not found")
-      return
-    }
-    navigator.clipboard.writeText(decryptResult)
-    toast.success("Text was copied!")
-  }
- 
-  const encryption = () => {
-    setEncryptBg("lightgreen")
-    setEnCryptShadow("inset 2px 2px 5px green")
-    setDecryptShadow('inset 2px 2px 5px gray')
-    setDecryptBg("white")
-    // setDecryptColor("lightred")
-    setDecryptDisplay("none")
-    setEncryptDisplay("flex")
-  }
-
-  const decryption = () => {
-    setEncryptBg("white")
-    setDecryptBg("rgb(250, 170, 188)")
-    // setDecryptColor("white")
-    setDecryptShadow("inset 2px 2px 5px darkred")
-    setEnCryptShadow("inset 2px 2px 5px gray")
-    setEncryptDisplay("none")
-    setDecryptDisplay("flex")
-  }
-  
-  
 
   return (
-    <>
-    <Toaster />
-    <div className='flex flex-col justify-around items-center mt-50'>
-      <div className='fixed px-5 top-5 flex md:gap-20 gap-5 backdrop-blur-sm bg-transparent items-center justify-around shadow-md py-5 Bbtn rounded-sm'>
-          <button 
-            className='px-10 py-2 font-bold rounded-full cursor-pointer  duration-300' style={{backgroundColor:encryptBg,boxShadow:enCryptShadow}} 
-            onClick={encryption}>
-            Encryption
-          </button>
-          <button 
-            style={{backgroundColor:deCryptBg,boxShadow:decryptShadow}} 
-            className='px-10 py-2 font-bold rounded-full duration-300 cursor-pointer' 
-            onClick={decryption}
-            >Decryption
-          </button>
-        </div>
-        <div 
-          style={{display:encryptDisplay}} 
-          className='flex gap-10 flex-wrap justify-center items-center duration-500'>
-          <div className='px-5 py-5 flex flex-col'>
-              <p className='text-center font-bold mb-5 text-green-700 underline text-2xl'>Encryption</p>
-              <textarea 
-                name="input" 
-                placeholder='Enter text' 
-                cols={40} 
-                rows={10} 
-                className='border Einput border-green-500 rounded-sm p-2  bg-green-100 w-xs md:w-md' 
-                onChange={(e) => setEncryptInput(e.target.value)}>
-              </textarea> 
-              <br />
-              <button 
-                className='px-10 Ebtn py-2 shadow-sm text-green-500 shadow-green-500 rounded-full cursor-pointer active:shadow-none duration-300 active:scale-95 font-bold'
-                onClick={encryptResultFun}>Encript
-              </button>
-          </div>
-          <div className='px-5 py-5 flex flex-col'>
-            <textarea 
-              readOnly 
-              value={encryptResult} 
-              className='border Einput p-2 w-xs md:w-md border-green-500 rounded-t-sm outline-none bg-green-100 h-50'>
-            </textarea> 
-            <br />
-            <button 
-              className='px-6 Ebtn rounded-full text-green-500 font-bold py-2 duration-300 cursor-pointer' 
-              onClick={encryptCopy}>Copy
+    <div className="insta-app">
+      <aside className="left-panel">
+        <h1 className="logo">InstaClone</h1>
+        <nav>
+          <button className="menu-btn active">🏠 Home</button>
+          <button className="menu-btn">🔍 Search</button>
+          <button className="menu-btn">🎬 Reels</button>
+          <button className="menu-btn">💬 Messages</button>
+          <button className="menu-btn">❤️ Notifications</button>
+          <button className="menu-btn">➕ Create</button>
+          <button className="menu-btn">👤 Profile</button>
+        </nav>
+      </aside>
+
+      <main className="feed-panel">
+        <section className="stories">
+          {storySeed.map((story) => (
+            <button key={story.id} className="story-item" type="button">
+              <span className="story-ring" style={{ '--ring-color': story.color }}>
+                <span className="story-avatar">{story.name[0]}</span>
+              </span>
+              <span className="story-name">{story.name}</span>
             </button>
+          ))}
+        </section>
+
+        <section className="posts">
+          {postSeed.map((post) => {
+            const isLiked = likedPostIds.includes(post.id)
+            const likeCount = isLiked ? post.likes + 1 : post.likes
+
+            return (
+              <article key={post.id} className="post-card">
+                <header className="post-header">
+                  <div>
+                    <h3>{post.user}</h3>
+                    <p>{post.location}</p>
+                  </div>
+                  <button type="button" className="ghost-btn">
+                    ⋯
+                  </button>
+                </header>
+
+                <div
+                  className="post-image"
+                  style={{
+                    background: `linear-gradient(135deg, ${post.colorA}, ${post.colorB})`,
+                  }}
+                >
+                  <span>Photo Preview</span>
+                </div>
+
+                <div className="post-actions">
+                  <button
+                    type="button"
+                    onClick={() => toggleLike(post.id)}
+                    className={isLiked ? 'liked' : ''}
+                  >
+                    {isLiked ? '❤️' : '🤍'} Like
+                  </button>
+                  <button type="button">💬 Comment</button>
+                  <button type="button">📤 Share</button>
+                </div>
+
+                <p className="metrics">
+                  <strong>{likeCount.toLocaleString()} likes</strong> · {post.comments} comments
+                </p>
+                <p className="caption">
+                  <strong>{post.user}</strong> {post.caption}
+                </p>
+              </article>
+            )
+          })}
+        </section>
+      </main>
+
+      <aside className="right-panel">
+        <div className="profile-card">
+          <div className="avatar">Y</div>
+          <div>
+            <h3>you.dev</h3>
+            <p>Yashika</p>
           </div>
         </div>
-        <div 
-          style={{display:DecryptDisplay}} 
-          className='flex gap-10 flex-wrap duration-500 justify-center items-center '>
-          <div className='px-5 py-5 flex flex-col'>
-              <p className='text-center font-bold mb-5 underline text-2xl text-red-600'>Decryptiom</p>
-              <textarea 
-                name="input" 
-                id="Dinput" 
-                placeholder='Enter text' 
-                cols={40} 
-                rows={10} 
-                className='border border-red-500 rounded-sm p-2 Dinput  bg-red-100 w-xs md:w-md' 
-                onChange={(e) => setDecryptInput(e.target.value)}>
-              </textarea> 
-              <br />
-              <button 
-                className='px-10 Dbtn py-2 shadow-sm text-red-500 shadow-red-500 rounded-full cursor-pointer active:shadow-none duration-300 active:scale-95 font-bold'
-                onClick={decryptResultFun}
-                >Decrypt
+
+        <div className="suggestions">
+          <div className="suggestion-head">
+            <h4>Suggested for you</h4>
+            <button type="button">See all</button>
+          </div>
+
+          {suggestedUsers.map((user) => {
+            const isFollowing = followingUsers.includes(user.name)
+            return (
+              <div key={user.id} className="suggestion-row">
+                <div className="mini-avatar">{user.name[0]}</div>
+                <div>
+                  <h5>{user.name}</h5>
+                  <p>{user.reason}</p>
+                </div>
+                <button type="button" onClick={() => toggleFollow(user.name)}>
+                  {isFollowing ? 'Following' : 'Follow'}
                 </button>
-            
-          </div>
-          <div className='px-5 py-5 flex flex-col '>
-            <textarea 
-              readOnly 
-              value={decryptResult} 
-              className='border p-2 w-xs md:w-md border-red-500 rounded-t-sm outline-none  bg-red-100 Dinput h-50'>
-            </textarea> 
-            <br />
-            <button 
-              className='px-6 Dbtn text-red-500 rounded-full py-2 cursor-pointer font-bold duration-300' 
-              onClick={decryptCopy}
-              >Copy
-            </button>
-          </div>
+              </div>
+            )
+          })}
         </div>
+      </aside>
     </div>
-    </>
   )
 }
 
